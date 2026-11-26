@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Socios Finances</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+__EXPOSURE__
+__GLIDECSS__
+</style>
+<style>
+/* Digital Socios app on the Glide design system (cream page, white rounded cards, Exposure titles, Plex Mono labels) */
+html{background:#f6f6f2}
+body{min-height:100vh}
+*{box-sizing:border-box}
+button{font-family:inherit}
+main.ds{flex:1;min-width:0;width:100%;max-width:1440px;margin:0 auto;padding:24px 32px 48px;display:flex;flex-direction:column;gap:20px}
+.ds-crumb{gap:8px!important}
+.ds-crumb img{width:20px;height:20px;border-radius:5px;display:block}
+.ds-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.ds-head h1{margin:0;font-size:32px;line-height:31px}
+.ds-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ds-out{height:36px;border-radius:8px;font-size:13.5px}
+.view{display:flex;flex-direction:column;gap:16px;min-width:0}
+.view[hidden]{display:none}
+.bx-dd:hover{background:#e2e2dc}
+.bx-dd svg{flex:none}
+.bx-dd:focus-visible,.bx-chip:focus-visible,.bx-seg button:focus-visible,.tab:focus-visible,.bx-mstep button:focus-visible,.bx-ar:focus-visible,.bx-br:focus-visible,.rg-m:focus-visible{outline:2px solid #1a5bd6;outline-offset:2px}
+
+/* range picker */
+.rg{position:relative}
+.rg-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:328px;padding:16px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,11,46,.18),0 0 0 1px rgba(10,15,36,.05);display:flex;flex-direction:column;gap:12px}
+.rg-pop[hidden]{display:none}
+.rg-hd{display:flex;justify-content:space-between;align-items:center}
+.rg-x{width:28px;height:28px;border:0;border-radius:7px;background:#f2f2ee;display:grid;place-items:center;color:#3a4055;cursor:pointer}
+.rg-q{display:flex;gap:6px;flex-wrap:wrap}
+.rg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rg-m{position:relative;height:40px;border:0;border-radius:8px;background:#f6f6f2;font:500 13.5px Inter,sans-serif;color:#0a0f24;cursor:pointer}
+.rg-m:hover{background:#edede8}
+.rg-m.in{background:#e6eeff;color:#1a49c4}
+.rg-m.end{background:#0a1033;color:#fff}
+.rg-m i{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%}
+.rg-m i.up{background:#1f9d55}.rg-m i.dn{background:#e03a3e}
+.rg-m.end i.up{background:#7ee2a6}.rg-m.end i.dn{background:#ff9a9c}
+.rg-ft{font:400 12.5px/17px "IBM Plex Sans",Inter,sans-serif;color:#565d72}
+
+/* insights */
+.bx-hero{align-items:stretch}
+.bx-np .bx-big{margin-top:2px}
+.ins-lead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chart-wrap{position:relative}
+.chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.ch-tip{position:absolute;pointer-events:none;z-index:5;min-width:150px;padding:10px 12px;border-radius:10px;background:#0a1033;color:#fff;font:400 12.5px/18px Inter,sans-serif;box-shadow:0 12px 30px rgba(0,11,46,.25);opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}
+.ch-tip.on{opacity:1}
+.ch-tip b{display:block;font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;color:#aeb7d6;margin-bottom:4px}
+.ch-tip div{display:flex;justify-content:space-between;gap:16px}
+.ch-tip span:last-child{font:600 12.5px Geist,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.bx-mix li em{white-space:nowrap}
+.bx-mix li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* p&l */
+.pl-wrap{overflow-x:auto}
+.pl-tbl{min-width:100%;width:max-content}
+.pl-tbl .bx-tr{grid-template-columns:170px repeat(var(--n),minmax(64px,1fr)) 96px}
+.bx-tr.gh.r-fx>span:first-child::before{background:#a8242b}
+.r-fx{--ac:#a8242b!important;--tint:#fbecec!important;--ink:#7e1a20!important}
+.bx-tr.gh.r-fx{--tint:transparent!important}
+.bx-tr .nm2{padding-left:18px}
+
+/* budget */
+.bx-br.bgx-r{cursor:pointer}
+.bx-br .nm b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-pb i.over{background:#e03a3e}
+.bx-pb i.inc{background:#1f9d55}
+.bx-ltb.nt{background:#eff0f4;color:#3a4055}
+.bgx-r.open{background:#f6f8fd}
+.btx{padding:4px 20px 10px 48px;background:#fbfbf9;border-top:1px dashed #e2e3e8}
+.btx-r{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 110px;gap:12px;align-items:center;min-height:34px;font:400 13.5px Inter,sans-serif;color:#0a0f24}
+.btx-r+.btx-r{border-top:1px dashed #ececef}
+.btx-r .d{font:500 12px "IBM Plex Mono",monospace;color:#565d72}
+.btx-r .a{text-align:right;font:600 13.5px Geist,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.btx-r .a.pos{color:#157a3e}
+.btx-r .ac{color:#8a90a3;font-size:12.5px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btx-e{padding:10px 0;font:400 13px "IBM Plex Sans",Inter,sans-serif;color:#565d72}
+.bx-mstep span{min-width:150px}
+.bx-side .row{display:flex;align-items:center;gap:8px}
+
+/* accounts */
+.nw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.nw-sp{display:flex;gap:28px}
+.nw-sp div{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.nw-sp b{font:600 19px Geist,Inter,sans-serif;font-variant-numeric:tabular-nums;color:#0a0f24}
+.ac-ft{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bx-ar{cursor:pointer;background:transparent;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit}
+.bx-ar .sp svg{display:block}
+.bx-ar .rt b.neg{color:#0a0f24}
+.bx-tx.txd{grid-template-columns:36px minmax(0,1fr) 140px 70px 120px}
+.bx-tx.txd .r{align-items:flex-end}
+.more-btn{align-self:flex-start;margin:10px 20px 4px;height:32px;padding:0 4px;border:0;background:none;font:500 13.5px Inter,sans-serif;color:#1a49c4;cursor:pointer}
+.more-btn:hover{text-decoration:underline}
+.cat-income{background:#e4f5ea;color:#157a3e;--d:#1f9d55}
+.cat-growth{background:#e6eeff;color:#1a49c4;--d:#1a5bd6}
+.cat-operations{background:#e0f5f3;color:#00756f;--d:#00968f}
+.cat-admin{background:#f1e9ff;color:#6b3fc4;--d:#8b5cf6}
+.cat-debt{background:#fff0cf;color:#8a5600;--d:#e0a800}
+.cat-other,.cat-transfers{background:#eff0f4;color:#3a4055;--d:#8a90a3}
+.empty{padding:28px 20px;font:400 14px "IBM Plex Sans",Inter,sans-serif;color:#565d72}
+
+/* phones */
+@media (max-width:900px){
+  .bx-bg{grid-template-columns:minmax(0,1fr)}
+  .bx-side{position:static}
+  .bx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bx-hero,.bx-2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  main.ds{padding:16px 16px 40px;gap:16px}
+  .ds-head h1{font-size:30px}
+  .ds-head{align-items:flex-start}
+  .rg-pop{left:0;right:auto;width:min(328px,calc(100vw - 32px))}
+  .bx-tiles{gap:10px}
+  .bx-tile{padding:14px 14px}
+  .bx-tv{font-size:21px;line-height:26px}
+  .kcap{white-space:normal!important}
+  .bx-big{font-size:40px;line-height:44px}
+  .bx-band,.bx-br{grid-template-columns:minmax(0,1fr) 80px 88px;column-gap:10px;gap:10px}
+  .bx-band span:nth-child(2),.bx-br>.bx-pb,.bx-band span:nth-child(4),.bx-br>.c.n{display:none}
+  .bx-br.gh em{display:none}
+  .bx-band{padding:10px 12px 0 12px}
+  .bx-br{padding:0 12px 0 30px;font-size:13.5px}
+  .bx-br.gh{padding-left:8px}
+  .bx-br .c{font-size:13px}
+  .pl{padding:0 6px;font-size:12.5px;height:24px}
+  .btx{padding:4px 12px 10px 30px}
+  .btx-r{grid-template-columns:52px minmax(0,1fr) 84px}
+  .btx-r .ac{display:none}
+  .bx-mstep span{min-width:118px}
+  .pl-tbl .bx-tr>span:first-child{position:sticky;left:0;z-index:1;background:#fff}
+  .pl-tbl .bx-tr.tot2>span:first-child{background:var(--tint)}
+  .pl-tbl .bx-tr{grid-template-columns:156px repeat(var(--n),minmax(58px,1fr)) 82px;padding:0 10px}
+  .bx-ar{grid-template-columns:36px minmax(0,1fr) 110px 12px;gap:10px;padding:0 14px}
+  .bx-ar .sp{display:none}
+  .bx-agh{padding:12px 14px;flex-wrap:wrap}
+  .nw-sp{gap:18px}
+  .bx-tx.txd{grid-template-columns:32px minmax(0,1fr) 104px;padding:0 14px}
+  .bx-tx.txd>.cc,.bx-tx.txd>.tx-dt{display:none}
+  .tx-h{display:none!important}
+  .bx-mh{padding:14px 14px 6px}
+  .bx-mix li{grid-template-columns:12px minmax(0,1fr) 84px 38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="ds">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <nav aria-label="Breadcrumb" class="row cap ds-crumb"><img src="data:image/jpeg;base64,__DSLOGO__" alt=""><span style="color:#565d72">DIGITAL SOCIOS</span><span>/</span><span style="color:#0a0f24">FINANCES</span></nav>
+    <div class="ds-head">
+      <div style="display:flex;flex-direction:column;gap:6px"><h1 class="serif">Finances</h1><span class="muted">P&amp;L, budget and accounts for Digital Socios, in USD.</span></div>
+      <div class="ds-tools">
+        <span class="bx-sync" id="sync"></span>
+        <div class="rg" id="rg-wrap">
+          <button class="bx-dd" id="rg-btn" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="16"><rect height="15" rx="2" width="16" x="4" y="5"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg><span id="rg-lbl"></span><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <div class="rg-pop" id="rg-pop" role="dialog" aria-label="Pick months" hidden>
+            <div class="rg-hd"><span class="eb">Months · 2026</span><button class="rg-x" id="rg-x" aria-label="Close"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 16 16" width="16"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button></div>
+            <div class="rg-q"><button class="bx-chip" data-q="all">Full year</button><button class="bx-chip" data-q="ytd">Through October</button><button class="bx-chip" data-q="q4">Q4</button></div>
+            <div class="rg-g" id="rg-g"></div>
+            <span class="rg-ft">Tap a first and a last month. Green dot: income beat costs that month. Red dot: costs beat income.</span>
+          </div>
+        </div>
+        <a class="btn btn-secondary ds-out" href="/api/logout">Sign out</a>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-v="insights">Insights</button>
+      <button class="tab" role="tab" data-v="pnl">P&amp;L</button>
+      <button class="tab" role="tab" data-v="budget">Budget</button>
+      <button class="tab" role="tab" data-v="accounts">Accounts</button>
+    </div>
+  </div>
+  <section class="view" id="v-insights" hidden></section>
+  <section class="view" id="v-pnl" hidden></section>
+  <section class="view" id="v-budget" hidden></section>
+  <section class="view" id="v-accounts" hidden></section>
+</main>
+<script>
+var D = __DATA__;
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MO = D.months, FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TODAY = D.today, CUR = +TODAY.slice(5, 7) - 1;
+const ICON = {
+  chev: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5"></path></svg>',
+  prev: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5L6 8l3.5 3.5"></path></svg>',
+  next: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5L10 8l-3.5 3.5"></path></svg>',
+  lock: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 015 0v2"></path></svg>',
+  sync: '<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="14"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"></path><path d="M20 4v4.5h-4.5"></path><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"></path><path d="M4 20v-4.5h4.5"></path></svg>',
+  bank: '<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="18"><path d="M3 9.5L12 4l9 5.5"></path><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"></path></svg>',
+  card: '<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="18"><rect height="13" rx="2.5" width="18" x="3" y="5.5"></rect><path d="M3 10h18M7 15h3"></path></svg>',
+  right: '<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="16"><path d="M9 6l6 6-6 6"></path></svg>',
+  back: '<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="16"><path d="M15 6l-6 6 6 6"></path></svg>'
+};
+
+/* ---------- numbers ---------- */
+const r2 = n => Math.round(n * 100) / 100;
+const money = (n, dec) => {
+  const neg = n < -0.004, a = Math.abs(n);
+  const d = dec === undefined ? (Math.abs(a - Math.round(a)) > 0.004 ? 2 : 0) : dec;
+  return (neg ? '-' : '') + '$' + a.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+};
+const signed = n => (n > 0.004 ? '+' : '') + money(n, 2);
+const kk = n => { const a = Math.abs(n); return (n < 0 ? '-' : '') + '$' + (a >= 1000 ? (a / 1000).toFixed(a >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : Math.round(a)); };
+const tnum = n => Math.abs(n) < 0.5 ? '–' : (n < 0 ? '(' + Math.round(-n).toLocaleString('en-US') + ')' : Math.round(n).toLocaleString('en-US'));
+const pct = (a, b) => b ? a / b * 100 : 0;
+const pct1 = v => (Math.round(v * 10) / 10) + '%';
+const pctS = v => (Math.abs(v) >= 10 || Number.isInteger(Math.round(v * 10) / 10) ? Math.round(v) : (Math.round(v * 10) / 10)) + '%';
+const dshort = s => MO[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10));
+
+/* ---------- P&L lines from the Monarch budget ---------- */
+const byMap = {};
+const rowsByMap = {};
+D.tabsPlan.forEach(t => t.sections.forEach(s => {
+  const arr = byMap[s.map] || (byMap[s.map] = new Array(12).fill(0));
+  s.rows.forEach(r => { r[1].forEach((v, i) => { arr[i] += v; }); (rowsByMap[s.map] || (rowsByMap[s.map] = [])).push(r); });
+}));
+const line = m => byMap[m] || new Array(12).fill(0);
+const PL = [
+  { key: 'in', name: 'Income', cls: 'r-in', total: 'Total income', rows: [['One-offs', 'oneoffs'], ['Retainers', 'retainers']] },
+  { key: 'cd', name: 'Cost of delivery', cls: 'r-cd', total: 'Total cost of delivery', rows: [['Team', 'planilla'], ['Software', 'software']] },
+  { key: 'fx', name: 'Fixed costs', cls: 'r-fx', total: 'Total fixed costs', rows: [['Admin', 'admin'], ['Marketing', 'marketing'], ['Taxes & fees', 'taxes'], ['Owner payouts', 'founders'], ['Debt', 'debt'], ['Uncategorized', 'fixed_unc']] }
+];
+const sumArr = arrs => { const o = new Array(12).fill(0); arrs.forEach(a => a.forEach((v, i) => { o[i] += v; })); return o; };
+PL.forEach(g => { g.tot = sumArr(g.rows.map(r => line(r[1]))); });
+const INC = PL[0].tot, COST = sumArr([PL[1].tot, PL[2].tot]), NET = INC.map((v, i) => v - COST[i]);
+const HAS = INC.map((v, i) => Math.abs(v) > 0.5 || Math.abs(COST[i]) > 0.5);
+const FIRST = HAS.indexOf(true), LAST = HAS.lastIndexOf(true);
+
+/* ---------- range ---------- */
+const store = { get(k) { try { return localStorage.getItem('ds.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('ds.' + k, v); } catch (e) {} } };
+let R = { a: FIRST, b: LAST };
+try { const s = JSON.parse(store.get('range') || 'null'); if (s && HAS[s.a] && HAS[s.b] && s.a <= s.b) R = s; } catch (e) {}
+const inR = i => i >= R.a && i <= R.b && HAS[i];
+const sumR = arr => arr.reduce((t, v, i) => t + (inR(i) ? v : 0), 0);
+const rangeLabel = () => R.a === FIRST && R.b === LAST ? 'Full year 2026' : R.a === R.b ? FULL[R.a] + ' 2026' : MO[R.a] + ' to ' + MO[R.b] + ' 2026';
+const rangeShort = () => R.a === R.b ? MO[R.a] : MO[R.a] + ' to ' + MO[R.b];
+
+let pick = null;
+function drawRange() {
+  $('#rg-lbl').textContent = rangeLabel();
+  $('#rg-g').innerHTML = MO.map((m, i) => {
+    if (!HAS[i]) return '';
+    const dot = NET[i] > 0.5 ? '<i class="up"></i>' : NET[i] < -0.5 ? '<i class="dn"></i>' : '';
+    const lo = pick != null ? pick : R.a, hi = pick != null ? pick : R.b;
+    const c = (i === lo || i === hi) ? ' end' : (i > lo && i < hi ? ' in' : '');
+    return '<button class="rg-m' + c + '" data-m="' + i + '" aria-label="' + FULL[i] + (NET[i] > 0.5 ? ', surplus' : NET[i] < -0.5 ? ', deficit' : '') + '">' + m + dot + '</button>';
+  }).join('');
+}
+function setRange(a, b) { R = { a: Math.min(a, b), b: Math.max(a, b) }; store.set('range', JSON.stringify(R)); pick = null; drawRange(); render(); }
+function openRange(on) { $('#rg-pop').hidden = !on; $('#rg-btn').setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) { pick = null; drawRange(); } }
+$('#rg-btn').addEventListener('click', e => { e.stopPropagation(); openRange($('#rg-pop').hidden); });
+$('#rg-x').addEventListener('click', () => openRange(false));
+$('#rg-pop').addEventListener('click', e => {
+  e.stopPropagation();
+  const q = e.target.closest('[data-q]');
+  if (q) { const k = q.dataset.q; if (k === 'all') setRange(FIRST, LAST); else if (k === 'ytd') setRange(FIRST, Math.min(D.actualThrough, LAST)); else setRange(9, LAST); openRange(false); return; }
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  const i = +b.dataset.m;
+  if (pick == null) { pick = i; drawRange(); }
+  else { setRange(pick, i); openRange(false); }
+});
+document.addEventListener('click', e => { if (!$('#rg-pop').hidden && !e.target.closest('#rg-wrap')) openRange(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openRange(false); });
+
+/* ---------- tabs ---------- */
+const VIEWS = ['insights', 'pnl', 'budget', 'accounts'];
+let view = 'insights';
+function go(v, push) {
+  if (!VIEWS.includes(v)) v = 'insights';
+  view = v;
+  document.querySelectorAll('#tabs .tab').forEach(t => { const on = t.dataset.v === v; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; });
+  $('#rg-wrap').style.display = (v === 'insights' || v === 'pnl') ? '' : 'none';
+  if (push) { try { history.replaceState(null, '', '#' + v); } catch (e) {} }
+  render();
+}
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) go(t.dataset.v, true); });
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+$('#sync').innerHTML = ICON.sync + 'Monarch · synced ' + esc(dshort(TODAY));
+
+function render() {
+  if (view === 'insights') renderInsights();
+  else if (view === 'pnl') renderPnl();
+  else if (view === 'budget') renderBudget();
+  else renderAccounts();
+}
+
+/* ---------- Insights ---------- */
+function renderInsights() {
+  const inc = sumR(INC), cost = sumR(COST), net = inc - cost, cd = sumR(PL[1].tot), fx = sumR(PL[2].tot);
+  const one = sumR(line('oneoffs')), ret = sumR(line('retainers'));
+  const margin = pct(net, inc);
+  const months = MO.map((m, i) => i).filter(inR);
+  const up = months.filter(i => NET[i] > 0.5).length;
+  const fut = months.filter(i => i > D.actualThrough);
+  const best = months.slice().sort((a, b) => NET[b] - NET[a])[0], worst = months.slice().sort((a, b) => NET[a] - NET[b])[0];
+  const futIn = fut.reduce((t, i) => t + INC[i], 0), futOut = fut.reduce((t, i) => t + COST[i], 0);
+  const whole = Math.trunc(Math.abs(net)), cents = Math.round((Math.abs(net) - whole) * 100);
+  const mClass = net > 0.5 ? 'lz-ok' : net < -0.5 ? 'lz-bad' : '';
+  let h = '<div class="bx-hero">' +
+    '<section class="card bx-np"><div class="row" style="justify-content:space-between"><span class="eb">Net profit · ' + esc(rangeShort()) + '</span><span class="lz ' + mClass + '">' + pct1(margin) + ' net margin</span></div>' +
+    '<div class="bx-big"><small>' + (net < -0.004 ? '-$' : '$') + '</small>' + whole.toLocaleString('en-US') + '<span>.' + String(cents).padStart(2, '0') + '</span></div>' +
+    '<span class="muted ncap" style="font-size:13px">' + money(inc) + ' in, ' + money(cost) + ' out, from the Monarch budget.</span></section>' +
+    '<section class="card bx-mg"><span class="eb">Margins</span>' +
+    '<div class="bx-mgr"><div class="row" style="justify-content:space-between"><span>Net margin</span><b>' + pct1(margin) + '</b></div><div class="bx-pb"><i class="' + (margin < 0 ? 'over' : '') + '" style="width:' + Math.max(0, Math.min(100, Math.abs(margin))).toFixed(1) + '%"></i></div><small>Net profit as a share of income</small></div>' +
+    '<div class="bx-mgr"><div class="row" style="justify-content:space-between"><span>Months in profit</span><b>' + up + ' of ' + months.length + '</b></div><div class="bx-pb"><i class="inc" style="width:' + pct(up, months.length || 1).toFixed(1) + '%"></i></div><small>Best ' + MO[best] + ' ' + money(NET[best]) + ' · worst ' + MO[worst] + ' ' + money(NET[worst]) + '</small></div></section></div>';
+  h += '<div class="bx-tiles">' +
+    tile('Revenue', money(inc), 'One-offs ' + kk(one) + ' · retainers ' + kk(ret), 'Retainers ' + pctS(pct(ret, inc))) +
+    tile('Cost of delivery', money(cd), 'Team and software', pctS(pct(cd, inc)) + ' of revenue') +
+    tile('Fixed costs', money(fx), 'Admin, marketing, payouts, debt', pctS(pct(fx, inc)) + ' of revenue') +
+    (fut.length ? tile('Planned · ' + MO[fut[0]] + (fut.length > 1 ? ' to ' + MO[fut[fut.length - 1]] : ''), money(futIn - futOut), 'In ' + kk(futIn) + ' · out ' + kk(futOut), 'Net profit, budgeted', 'fc')
+      : tile('Average month', money(net / (months.length || 1)), 'Net profit across ' + months.length + ' month' + (months.length === 1 ? '' : 's'), 'In ' + kk(inc / (months.length || 1)) + ' a month', 'fc')) +
+    '</div>';
+  h += '<section class="card" style="gap:14px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="bx-h2">Month by month</h2><div class="bx-leg"><span><i style="background:#1a5bd6"></i>Revenue</span><span><i style="background:#d93a3e"></i>Costs</span><span><i class="ln"></i>Net profit</span>' + (fut.length ? '<span><i style="background:#1a5bd6;opacity:.45"></i>Not closed yet</span>' : '') + '</div></div><div class="chart-wrap" id="mm"></div></section>';
+  // top rows
+  const incRows = (rowsByMap.retainers || []).concat(rowsByMap.oneoffs || []).map(r => [r[0], sumR(r[1])]).filter(r => r[1] > 0.5).sort((a, b) => b[1] - a[1]);
+  const costRows = Object.keys(rowsByMap).filter(k => !['oneoffs', 'retainers', 'pipe_oneoffs', 'pipe_retainers'].includes(k)).reduce((a, k) => a.concat(rowsByMap[k]), []).map(r => [r[0], sumR(r[1])]).filter(r => r[1] > 0.5).sort((a, b) => b[1] - a[1]);
+  h += '<div class="bx-2">' + mix('Top paying clients', incRows, inc, ['#0f3f9e', '#1a5bd6', '#4a7ee0', '#7da3ea', '#aec6f2', '#dbe6fa']) + mix('Where costs went', costRows, cost, ['#a51d24', '#d93a3e', '#e8676a', '#f09a9b', '#f6c4c4', '#fbe3e3']) + '</div>';
+  $('#v-insights').innerHTML = h;
+  monthChart($('#mm'));
+}
+function tile(k, v, cap, lz, cls) { return '<section class="card bx-tile' + (cls ? ' ' + cls : '') + '"><span class="eb">' + esc(k) + '</span><span class="bx-tv">' + esc(v) + '</span><span class="muted kcap">' + esc(cap) + '</span><span class="lz">' + esc(lz) + '</span></section>'; }
+function mix(title, rows, total, pal) {
+  const top = rows.slice(0, 5), rest = rows.slice(5), restSum = rest.reduce((t, r) => t + r[1], 0);
+  const items = top.map((r, i) => [r[0], r[1], pal[i]]);
+  if (rest.length) items.push([rest.length + ' more', restSum, pal[5]]);
+  if (!items.length) return '<section class="card bx-mix"><h2 class="bx-h2">' + esc(title) + '</h2><div class="empty">Nothing in these months.</div></section>';
+  return '<section class="card bx-mix"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="bx-h2">' + esc(title) + '</h2><span class="muted" style="font-size:13px">' + money(total) + ' · ' + esc(rangeShort()) + '</span></div>' +
+    '<div class="bx-seg-bar" role="img" aria-label="' + esc(title) + '">' + items.map(it => '<i style="flex:' + Math.max(it[1], 1).toFixed(0) + ' 1 0;background:' + it[2] + '" title="' + esc(it[0]) + '"></i>').join('') + '</div>' +
+    '<ul>' + items.map(it => '<li><i style="background:' + it[2] + '"></i><span>' + esc(it[0]) + '</span><b>' + money(it[1]) + '</b><em>' + pctS(pct(it[1], total)) + '</em></li>').join('') + '</ul></section>';
+}
+function monthChart(box) {
+  const ms = MO.map((m, i) => i).filter(inR);
+  const W = Math.max(300, Math.round(box.clientWidth || 1060)), H = W < 600 ? 280 : 330, L = W < 600 ? 44 : 56, Rr = W - 12, T = 14, B = H - 34;
+  let hi = Math.max(1, ...ms.map(i => Math.max(INC[i], COST[i], NET[i]))), lo = Math.min(0, ...ms.map(i => NET[i]));
+  const step = niceStep((hi - lo) / 4); hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const y = v => T + (hi - v) / (hi - lo) * (B - T);
+  const slot = (Rr - L) / ms.length, bw = Math.min(26, slot * 0.28);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Revenue, costs and net profit by month"><defs><pattern id="bxh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" fill="#fff" opacity=".55"></rect></pattern></defs>';
+  for (let v = lo; v <= hi + 0.01; v += step) s += '<line x1="' + L + '" x2="' + Rr + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + (Math.abs(v) < 0.01 ? '#c9ccd6' : '#ececef') + '"></line><text x="' + (L - 10) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end" style="font:500 11px Geist,Inter,sans-serif;fill:#565d72">' + kk(v).replace('$0K', '$0') + '</text>';
+  const pts = [];
+  ms.forEach((i, k) => {
+    const cx = L + slot * (k + .5), fut = i > D.actualThrough, op = fut ? ' opacity=".45"' : '';
+    const bar = (x, v, c) => { const yy = y(Math.max(v, 0)), hh = Math.abs(y(v) - y(0)); return '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(hh, v ? 1 : 0).toFixed(1) + '" rx="3" fill="' + c + '"' + op + '></rect>' + (fut ? '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="3" fill="url(#bxh)"></rect>' : ''); };
+    s += bar(cx - bw - 2, INC[i], '#1a5bd6') + bar(cx + 2, COST[i], '#d93a3e');
+    s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="font:500 11px \'IBM Plex Mono\',monospace;fill:' + (fut ? '#8a90a3' : '#0a0f24') + '">' + (slot < 40 ? MO[i].charAt(0) : MO[i].toUpperCase()) + '</text>';
+    pts.push([cx, y(NET[i]), i]);
+  });
+  const solid = pts.filter(p => p[2] <= D.actualThrough), dash = pts.filter(p => p[2] >= D.actualThrough);
+  const path = a => a.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  if (solid.length > 1) s += '<path d="' + path(solid) + '" fill="none" stroke="#00968f" stroke-width="2"></path>';
+  if (dash.length > 1) s += '<path d="' + path(dash) + '" fill="none" stroke="#00968f" stroke-width="2" stroke-dasharray="3 5"></path>';
+  pts.forEach(p => { s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="' + (NET[p[2]] < -0.5 ? '#e03a3e' : '#00968f') + '" stroke="#fff" stroke-width="2"></circle>'; });
+  ms.forEach((i, k) => { s += '<rect class="hit" data-i="' + i + '" x="' + (L + slot * k).toFixed(1) + '" y="' + T + '" width="' + slot.toFixed(1) + '" height="' + (B - T + 30) + '" fill="transparent"></rect>'; });
+  s += '</svg><div class="ch-tip" id="mm-tip"></div>';
+  box.innerHTML = s;
+  const tip = box.querySelector('#mm-tip'), svg = box.querySelector('svg');
+  box.addEventListener('mousemove', e => {
+    const h = e.target.closest('.hit'); if (!h) { tip.classList.remove('on'); return; }
+    const i = +h.dataset.i, rb = box.getBoundingClientRect(), sc = rb.width / W, k = ms.indexOf(i);
+    tip.innerHTML = '<b>' + FULL[i] + (i > D.actualThrough ? ' · budget' : '') + '</b><div><span>Revenue</span><span>' + money(INC[i]) + '</span></div><div><span>Costs</span><span>' + money(COST[i]) + '</span></div><div><span>Net profit</span><span>' + money(NET[i]) + '</span></div>';
+    tip.style.left = Math.min(Math.max((L + slot * (k + .5)) * sc, 80), rb.width - 80) + 'px';
+    tip.style.top = (y(Math.max(INC[i], COST[i])) * sc - 8) + 'px';
+    tip.classList.add('on');
+  });
+  box.addEventListener('mouseleave', () => tip.classList.remove('on'));
+}
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))); const n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+
+/* ---------- P&L ---------- */
+function renderPnl() {
+  const ms = MO.map((m, i) => i).filter(inR);
+  const cells = (arr, cls) => ms.map(i => '<span class="' + ((i > D.actualThrough ? 'f ' : '') + (arr[i] < -0.5 ? 'neg ' : '') + (Math.abs(arr[i]) < 0.5 ? 'z ' : '') + (cls || '')).trim() + '">' + tnum(arr[i]) + '</span>').join('');
+  const tot = arr => '<span class="tot">' + tnum(sumR(arr)) + '</span>';
+  let h = '<section class="card bx-tbl bx-plain pl-wrap"><div class="pl-tbl" style="--n:' + ms.length + '">';
+  h += '<div class="bx-tr th"><span>' + esc(rangeShort()) + ' 2026</span>' + ms.map(i => '<span class="' + (i > D.actualThrough ? 'f' : '') + '">' + MO[i] + '</span>').join('') + '<span>Total</span></div>';
+  PL.forEach(g => {
+    h += '<div class="bx-tr gh ' + g.cls + '"><span>' + g.name + '</span>' + ms.map(() => '<span></span>').join('') + '<span></span></div>';
+    g.rows.forEach(r => { const a = line(r[1]); h += '<div class="bx-tr"><span class="nm2">' + esc(r[0]) + '</span>' + cells(a) + tot(a) + '</div>'; });
+    h += '<div class="bx-tr tot2 ' + g.cls + '"><span>' + g.total + '</span>' + cells(g.tot) + tot(g.tot) + '</div>';
+  });
+  h += '<div class="bx-tr tot2 r-np"><span>Net profit</span>' + cells(NET) + tot(NET) + '</div>';
+  const mg = i => INC[i] ? NET[i] / INC[i] * 100 : 0;
+  const mcls = v => v < 0 ? 'neg c-bd' : v < 15 ? 'c-wn' : 'c-ok';
+  const mfmt = v => v < 0 ? '(' + Math.round(-v) + '%)' : Math.round(v) + '%';
+  const ti = sumR(INC), tm = ti ? sumR(NET) / ti * 100 : 0;
+  h += '<div class="bx-tr mg"><span>Net margin</span>' + ms.map(i => INC[i] ? '<span class="' + mcls(mg(i)) + '">' + mfmt(mg(i)) + '</span>' : '<span class="z">–</span>').join('') + '<span class="' + mcls(tm) + '">' + (Math.round(tm * 10) / 10) + '%</span></div>';
+  h += '</div></section>';
+  h += '<span class="bgx-note">Every month comes from the Monarch budget, the same numbers as the Budget tab. ' + (ms.some(i => i > D.actualThrough) ? 'Blue columns have not closed yet.' : '') + '</span>';
+  $('#v-pnl').innerHTML = h;
+}
+
+/* ---------- Budget ---------- */
+const BMONTHS = Object.keys(D.budget).sort();
+let bm = store.get('bmonth');
+if (!BMONTHS.includes(bm)) bm = BMONTHS.includes(TODAY.slice(0, 7)) ? TODAY.slice(0, 7) : BMONTHS[BMONTHS.length - 1];
+const openG = {}; let openRow = null;
+const GROUPS_EXP = D.groups.filter(g => g !== 'Income' && g !== 'Transfers');
+function monthTx(ym) { return D.atx.filter(t => t[0].slice(0, 7) === ym && D.cats[t[2]] && D.cats[t[2]][1] !== 'Transfers'); }
+function renderBudget() {
+  const i = BMONTHS.indexOf(bm), plan = D.budget[bm] || {}, txs = monthTx(bm);
+  const act = {}; txs.forEach(t => { act[t[2]] = (act[t[2]] || 0) + t[3]; });
+  const isInc = cid => D.cats[cid] && D.cats[cid][1] === 'Income';
+  const lines = g => Object.keys(D.cats).filter(cid => D.cats[cid][1] === g).map(cid => {
+    const p = plan[cid] || 0, a = isInc(cid) ? (act[cid] || 0) : -(act[cid] || 0);
+    return { cid, name: D.cats[cid][0], p, a, rem: p - a };
+  }).filter(r => Math.abs(r.p) > 0.004 || Math.abs(r.a) > 0.004).sort((x, y) => y.p - x.p || y.a - x.a);
+  const ym = +bm.slice(0, 4) * 12 + (+bm.slice(5, 7) - 1), now = +TODAY.slice(0, 4) * 12 + CUR;
+  const st = ym < now ? '<span class="bgx-st">' + ICON.lock + 'Closed</span>' : ym === now ? '<span class="bgx-st open">Open</span>' : '<span class="bgx-st">Planned</span>';
+  const note = ym < now ? 'This month is over.' : ym === now ? 'Actuals update as Monarch syncs.' : 'Nothing spent yet, only the plan.';
+  let h = '<div class="bgx"><div class="bgx-top"><div class="bgx-l"><div class="bx-mstep"><button data-b="prev" aria-label="Previous month"' + (i <= 0 ? ' disabled' : '') + '>' + ICON.prev + '</button><span>' + FULL[+bm.slice(5, 7) - 1] + ' ' + bm.slice(0, 4) + '</span><button data-b="next" aria-label="Next month"' + (i >= BMONTHS.length - 1 ? ' disabled' : '') + '>' + ICON.next + '</button></div>' +
+    '<button class="btn" data-b="today"' + (bm === TODAY.slice(0, 7) ? ' disabled style="opacity:.5;cursor:default"' : '') + '>Today</button>' + st + '<span class="bgx-note">' + note + '</span></div><span class="bx-sync">Planned in Monarch · actuals from transactions</span></div>';
+  const inc = lines('Income');
+  const expG = GROUPS_EXP.map(g => ({ g, rows: lines(g) })).filter(x => x.rows.length);
+  const tp = rows => rows.reduce((t, r) => t + r.p, 0), ta = rows => rows.reduce((t, r) => t + r.a, 0);
+  const allExp = expG.reduce((a, x) => a.concat(x.rows), []);
+  const pI = tp(inc), aI = ta(inc), pE = tp(allExp), aE = ta(allExp);
+  h += '<div class="bx-bg"><div class="bx-bcol">';
+  h += band('Income') + groupCard('Income', inc, true, txs);
+  h += band('Expenses') + (expG.length ? expG.map(x => groupCard(x.g, x.rows, false, txs)).join('') : '<section class="card"><div class="empty">Nothing planned or spent this month.</div></section>');
+  h += '</div><div>';
+  const left = pI - pE, over = allExp.filter(r => r.rem < -0.5);
+  const lc = left > 0.5 ? 'ok' : left < -0.5 ? 'bad' : 'nt';
+  h += '<aside class="card bx-side"><div class="bx-ltb ' + lc + '"><span>Left to budget</span><b>' + money(Math.round(left)) + '</b></div>' +
+    '<span class="muted" style="font-size:13px">' + money(pI) + ' planned income minus ' + money(pE) + ' planned spending.</span><div class="sep"></div>' +
+    sideBar('Income', pI, aI, 'earned', 'inc') + sideBar('Expenses', pE, aE, 'spent', aE > pE + 0.5 ? 'over' : '') +
+    '<div class="sep"></div><div class="row" style="justify-content:space-between"><span class="eb">Over budget</span><span class="pl ' + (over.length ? 'bad' : 'ok') + '">' + (over.length ? over.length + ' line' + (over.length > 1 ? 's' : '') : 'None') + '</span></div></aside>';
+  h += '</div></div></div>';
+  $('#v-budget').innerHTML = h;
+}
+function band(n) { return '<div class="bx-band"><span>' + n + '</span><span>Progress</span><span>Planned</span><span>Actual</span><span>Remaining</span></div>'; }
+function remPill(rem, inc) {
+  const r = Math.round(rem);
+  const cls = Math.abs(rem) < 0.5 ? 'nt' : (inc ? 'ok' : (rem < 0 ? 'bad' : 'ok'));
+  return '<span class="pl ' + cls + '">' + money(Math.abs(rem) < 0.5 ? 0 : r) + '</span>';
+}
+function bar(p, a, inc) { const w = p > 0.004 ? Math.min(100, a / p * 100) : (a > 0.004 ? 100 : 0); const over = !inc && a > p + 0.5; return '<div class="bx-pb"><i class="' + (over ? 'over' : '') + '" style="width:' + Math.max(0, w).toFixed(1) + '%"></i></div>'; }
+function groupCard(g, rows, inc, txs) {
+  const key = 'g:' + g, shut = openG[key] === false;
+  const p = rows.reduce((t, r) => t + r.p, 0), a = rows.reduce((t, r) => t + r.a, 0);
+  let h = '<section class="card bx-bc"><div class="bx-br gh" data-fold="' + esc(key) + '" role="button" tabindex="0" aria-expanded="' + (!shut) + '"><span class="nm"><span class="bx-cv' + (shut ? ' shut' : '') + '">' + ICON.chev + '</span>' + esc(g) + '<em>' + rows.length + '</em></span>' + bar(p, a, inc) + '<span class="c">' + money(p) + '</span><span class="c n">' + money(a) + '</span><span class="c">' + remPill(p - a, inc) + '</span></div>';
+  if (!shut) {
+    if (!rows.length) h += '<div class="bx-br"><span class="nm muted">Nothing planned this month.</span></div>';
+    rows.forEach(r => {
+      const op = openRow === r.cid;
+      h += '<div class="bx-br bgx-r' + (op ? ' open' : '') + '" data-row="' + r.cid + '" role="button" tabindex="0" aria-expanded="' + op + '"><span class="nm"><b>' + esc(r.name) + '</b></span>' + bar(r.p, r.a, inc) + '<span class="c">' + money(r.p) + '</span><span class="c n">' + money(r.a) + '</span><span class="c">' + remPill(r.rem, inc) + '</span></div>';
+      if (op) {
+        const list = txs.filter(t => t[2] === r.cid);
+        h += '<div class="btx">' + (list.length ? list.map(t => '<div class="btx-r"><span class="d">' + dshort(t[0]) + '</span><span>' + esc(t[1]) + '</span><span class="ac">' + esc(accName(t[4])) + '</span><span class="a' + (t[3] > 0 ? ' pos' : '') + '">' + signed(t[3]) + '</span></div>').join('') : '<div class="btx-e">No transactions in this line yet.</div>') + '</div>';
+      }
+    });
+  }
+  return h + '</section>';
+}
+function sideBar(label, p, a, verb, cls) {
+  return '<div class="bx-sb"><div class="row" style="justify-content:space-between"><span>' + label + '</span><span class="muted" style="font-size:13px">' + money(p) + ' planned</span></div>' +
+    '<div class="bx-pb"><i class="' + cls + '" style="width:' + (p > 0 ? Math.min(100, a / p * 100) : 0).toFixed(1) + '%"></i></div>' +
+    '<div class="row" style="justify-content:space-between"><b>' + money(Math.round(a)) + ' ' + verb + '</b><span class="muted" style="font-size:13px">' + money(Math.round(Math.max(0, p - a))) + ' remaining</span></div></div>';
+}
+$('#v-budget').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]');
+  if (b && !b.disabled) {
+    const i = BMONTHS.indexOf(bm);
+    bm = b.dataset.b === 'prev' ? BMONTHS[i - 1] : b.dataset.b === 'next' ? BMONTHS[i + 1] : (BMONTHS.includes(TODAY.slice(0, 7)) ? TODAY.slice(0, 7) : bm);
+    store.set('bmonth', bm); openRow = null; renderBudget(); return;
+  }
+  const f = e.target.closest('[data-fold]');
+  if (f) { const k = f.dataset.fold; openG[k] = openG[k] === false; renderBudget(); return; }
+  const r = e.target.closest('[data-row]');
+  if (r) { openRow = openRow === r.dataset.row ? null : r.dataset.row; renderBudget(); }
+});
+$('#v-budget').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-fold],[data-row]')) { e.preventDefault(); e.target.click(); } });
+
+/* ---------- Accounts ---------- */
+const ACC = D.accounts.map(a => Object.assign({}, a, { name: a.name.replace('Agrícoloa', 'Agrícola'), daily: (D.daily[a.id] || []).slice().sort((x, y) => x[0] < y[0] ? -1 : 1) }));
+const accName = id => { const a = ACC.find(x => x.id === id); return a ? a.name : ''; };
+const balOn = (a, day) => { let v = 0; for (const p of a.daily) { if (p[0] <= day) v = p[1]; else break; } return v; };
+const DAYS = (() => { const s = new Set(); ACC.forEach(a => a.daily.forEach(p => s.add(p[0]))); s.add(TODAY); return [...s].sort(); })();
+const NWS = DAYS.map(d => [d, r2(ACC.reduce((t, a) => t + balOn(a, d), 0))]);
+const RANGES = [['1M', 30], ['3M', 91], ['6M', 182], ['YTD', 'ytd'], ['1Y', 365], ['ALL', 0]];
+let accRange = store.get('accRange') || 'ALL', accSel = null, accFilter = 'All', accShow = 50;
+const shiftDay = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+function cut(series) {
+  const k = RANGES.find(r => r[0] === accRange) || RANGES[5];
+  if (!k[1]) return series;
+  const from = k[1] === 'ytd' ? TODAY.slice(0, 4) + '-01-01' : shiftDay(TODAY, k[1]);
+  const before = series.filter(p => p[0] < from).pop();
+  const inside = series.filter(p => p[0] >= from);
+  return (before ? [[from, before[1]]] : []).concat(inside);
+}
+function lineChart(box, series, label) {
+  const W = Math.max(300, Math.round(box.clientWidth || 1060)), H = W < 600 ? 220 : 260, T = 16, B = H - 34, Lp = 8, Rp = W - 8;
+  if (series.length < 2) { box.innerHTML = '<div class="empty">Not enough history for this range.</div>'; return; }
+  const t0 = Date.parse(series[0][0]), t1 = Date.parse(series[series.length - 1][0]) || t0 + 1;
+  const vals = series.map(p => p[1]); let hi = Math.max(...vals, 0), lo = Math.min(...vals, 0); if (hi === lo) hi = lo + 1;
+  const pad = (hi - lo) * .08; hi += pad; lo -= pad;
+  const x = d => Lp + (Date.parse(d) - t0) / Math.max(1, t1 - t0) * (Rp - Lp), y = v => T + (hi - v) / (hi - lo) * (B - T);
+  const pts = series.map(p => [x(p[0]), y(p[1])]);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">';
+  s += '<line x1="0" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#c9ccd6"></line><text x="' + (W - 4) + '" y="' + (y(0) - 5).toFixed(1) + '" text-anchor="end" style="font:500 10.5px Geist,Inter,sans-serif;fill:#8a90a3">$0</text>';
+  s += '<line x1="0" x2="' + W + '" y1="' + y(series[0][1]).toFixed(1) + '" y2="' + y(series[0][1]).toFixed(1) + '" stroke="#8a90a3" stroke-dasharray="2 5"></line>';
+  s += '<path d="' + pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + '" fill="none" stroke="#1a5bd6" stroke-width="2" stroke-linejoin="round"></path>';
+  const last = series[series.length - 1]; s += '<circle cx="' + x(last[0]).toFixed(1) + '" cy="' + y(last[1]).toFixed(1) + '" r="5" fill="#1a5bd6" stroke="#fff" stroke-width="2"></circle>';
+  const spanDays = (t1 - t0) / 864e5;
+  const seen = new Set();
+  series.forEach(p => { const m = p[0].slice(0, 7); if (seen.has(m)) return; seen.add(m); const d = m + '-01'; const xx = x(d); if (xx > 30 && xx < W - 30 && spanDays > 45) s += '<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" style="font:500 10.5px \'IBM Plex Mono\',monospace;fill:#8a90a3">' + MO[+m.slice(5, 7) - 1].toUpperCase() + '</text>'; });
+  if (spanDays <= 45) [0, .25, .5, .75, 1].forEach(f => { const tt = new Date(t0 + f * (t1 - t0)).toISOString().slice(0, 10); s += '<text x="' + (Lp + f * (Rp - Lp)).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (f === 0 ? 'start' : f === 1 ? 'end' : 'middle') + '" style="font:500 10.5px \'IBM Plex Mono\',monospace;fill:#8a90a3">' + dshort(tt).toUpperCase() + '</text>'; });
+  s += '<line class="cur" x1="0" x2="0" y1="' + T + '" y2="' + B + '" stroke="#0a0f24" stroke-opacity=".25" style="display:none"></line><circle class="curd" r="5" fill="#1a5bd6" stroke="#fff" stroke-width="2" style="display:none"></circle>';
+  s += '</svg><div class="ch-tip"></div>';
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), tip = box.querySelector('.ch-tip'), cur = svg.querySelector('.cur'), curd = svg.querySelector('.curd');
+  const move = cx => {
+    const rb = svg.getBoundingClientRect(), sc = rb.width / W, vx = (cx - rb.left) / sc;
+    let best = series[0]; series.forEach(p => { if (x(p[0]) <= vx) best = p; });
+    const bx = Math.max(Lp, Math.min(Rp, vx));
+    cur.setAttribute('x1', bx); cur.setAttribute('x2', bx); cur.style.display = '';
+    curd.setAttribute('cx', bx); curd.setAttribute('cy', y(best[1])); curd.style.display = '';
+    tip.innerHTML = '<b>' + dshort(best[0]) + '</b><div><span>Balance</span><span>' + money(best[1], 2) + '</span></div>';
+    tip.style.left = Math.min(Math.max(bx * sc, 80), rb.width - 80) + 'px'; tip.style.top = (y(best[1]) * sc - 12) + 'px'; tip.classList.add('on');
+  };
+  const leave = () => { cur.style.display = 'none'; curd.style.display = 'none'; tip.classList.remove('on'); };
+  svg.addEventListener('mousemove', e => move(e.clientX)); svg.addEventListener('mouseleave', leave);
+  svg.addEventListener('touchmove', e => { move(e.touches[0].clientX); }, { passive: true }); svg.addEventListener('touchend', leave);
+}
+function seg() { return '<div class="bx-seg sm" role="tablist" aria-label="Range">' + RANGES.map(r => '<button data-ar="' + r[0] + '" class="' + (r[0] === accRange ? 'on' : '') + '" aria-selected="' + (r[0] === accRange) + '">' + r[0] + '</button>').join('') + '</div>'; }
+function spark(a) {
+  const pts = cut(a.daily.length ? a.daily : [[TODAY, a.balance]]); if (pts.length < 2) return '<span class="sp"></span>';
+  const vals = pts.map(p => p[1]), hi = Math.max(...vals), lo = Math.min(...vals), rg = hi - lo || 1;
+  const t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts[pts.length - 1][0]) || t0 + 1;
+  const d = pts.map((p, k) => (k ? 'L' : 'M') + ((Date.parse(p[0]) - t0) / Math.max(1, t1 - t0) * 108 + 1).toFixed(1) + ' ' + (3 + (1 - (p[1] - lo) / rg) * 22).toFixed(1)).join(' ');
+  const c = vals[vals.length - 1] >= vals[0] ? '#1f9d55' : '#e03a3e';
+  return '<span class="sp"><svg width="110" height="28" viewBox="0 0 110 28" aria-hidden="true"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-linejoin="round"></path></svg></span>';
+}
+const GRP_CLASS = g => 'cat-' + String(g || 'other').toLowerCase();
+function renderAccounts() {
+  if (accSel) return renderAccount();
+  const ser = cut(NWS), nw = NWS[NWS.length - 1][1], ch = nw - ser[0][1];
+  const assets = ACC.filter(a => a.group !== 'Credit cards').reduce((t, a) => t + a.balance, 0), cards = ACC.filter(a => a.group === 'Credit cards').reduce((t, a) => t + a.balance, 0);
+  let h = '<section class="card" style="gap:10px"><div class="nw-top"><div style="display:flex;flex-direction:column;gap:8px"><span class="eb">Net worth</span><span class="bx-big">' + money(nw, 2) + '</span><span class="kcap"><b class="' + (ch < 0 ? 'down' : 'pos') + '">' + signed(ch) + '</b> <span class="muted">since ' + dshort(ser[0][0]) + '</span></span></div>' +
+    '<div class="nw-sp"><div><span class="eb">Assets</span><b>' + money(assets, 2) + '</b></div><div><span class="eb">Credit cards</span><b>' + money(cards, 2) + '</b></div></div></div>' +
+    '<div class="chart-wrap" id="nwc"></div><div class="ac-ft">' + seg() + '<span class="muted" style="font-size:13px">Dotted line is where the range starts</span></div></section>';
+  ['Cash', 'Credit cards'].forEach(g => {
+    const list = ACC.filter(a => a.group === g).sort((x, y) => Math.abs(y.balance) - Math.abs(x.balance)); if (!list.length) return;
+    const tot = list.reduce((t, a) => t + a.balance, 0);
+    h += '<section class="card bx-ac"><div class="bx-agh"><h2 class="bx-h2">' + g + '</h2><span class="muted" style="font-size:13px">' + list.length + ' account' + (list.length > 1 ? 's' : '') + '</span><span style="flex:1"></span><span class="bx-agt">' + money(tot, 2) + '</span><span class="muted" style="font-size:12.5px">' + pctS(Math.abs(pct(tot, assets))) + ' of assets</span></div>' +
+      list.map(a => '<button class="bx-ar" data-acc="' + esc(a.id) + '"><span class="bx-ai">' + (g === 'Credit cards' ? ICON.card : ICON.bank) + '</span><span class="who"><b>' + esc(a.name) + '</b><small>' + (g === 'Credit cards' ? 'Credit card' : 'Checking') + '</small></span>' + spark(a) + '<span class="rt"><b>' + money(a.balance, 2) + '</b><small>' + dshort(TODAY) + '</small></span><i>' + ICON.right + '</i></button>').join('') + '</section>';
+  });
+  $('#v-accounts').innerHTML = h;
+  lineChart($('#nwc'), ser, 'Net worth over time');
+}
+function renderAccount() {
+  const a = ACC.find(x => x.id === accSel); if (!a) { accSel = null; return renderAccounts(); }
+  const ser = cut(a.daily.length ? a.daily : [[TODAY, a.balance]]), ch = a.balance - ser[0][1];
+  const txs = D.atx.filter(t => t[4] === a.id);
+  const grpOf = t => (D.cats[t[2]] || ['', 'Other'])[1];
+  const by = {}; txs.forEach(t => { const g = grpOf(t); (by[g] || (by[g] = { n: 0, s: 0 })); by[g].n++; by[g].s += t[3]; });
+  const tiles = Object.keys(by).sort((x, y) => Math.abs(by[y].s) - Math.abs(by[x].s)).slice(0, 4);
+  const groups = ['All'].concat(D.groups.filter(g => by[g]));
+  const shown = txs.filter(t => accFilter === 'All' || grpOf(t) === accFilter);
+  let h = '<button class="bx-back" data-back style="border:0;background:none;cursor:pointer">' + ICON.back + 'Accounts</button>';
+  h += '<section class="card" style="gap:10px"><span class="eb">' + (a.group === 'Credit cards' ? 'Credit card' : 'Checking') + ' · updated ' + dshort(TODAY) + '</span><h2 class="bx-h2" style="font-size:20px">' + esc(a.name) + '</h2><span class="bx-big">' + money(a.balance, 2) + '</span><span class="kcap"><b class="' + (ch < 0 ? 'down' : 'pos') + '">' + signed(ch) + '</b> <span class="muted">since ' + dshort(ser[0][0]) + '</span></span>' +
+    '<div class="chart-wrap" id="acc-c"></div><div class="ac-ft">' + seg() + '<span class="tag">' + txs.length + ' transactions in 2026</span></div></section>';
+  if (tiles.length) h += '<div class="bx-tiles">' + tiles.map(g => '<section class="card bx-tile"><span class="eb">' + esc(g) + '</span><span class="bx-tv">' + (by[g].s > 0 ? '+' : '') + money(by[g].s, 2) + '</span><span class="muted kcap">' + by[g].n + ' payment' + (by[g].n > 1 ? 's' : '') + '</span></section>').join('') + '</div>';
+  const net = shown.reduce((t, x) => t + x[3], 0);
+  h += '<section class="card bx-list"><div class="bx-lh"><h2 class="bx-h2">Transactions</h2><span class="muted" style="font-size:13px">' + shown.length + ' · ' + signed(net) + '</span></div>' +
+    '<div class="row" style="gap:6px;padding:0 20px 10px;flex-wrap:wrap">' + groups.map(g => '<button class="bx-chip' + (g === accFilter ? ' on' : '') + '" data-f="' + esc(g) + '">' + esc(g) + '</button>').join('') + '</div>';
+  if (!shown.length) h += '<div class="empty">No transactions here.</div>';
+  else {
+    h += '<div class="bx-tx txd tx-h"><span></span><span>Merchant · budget line</span><span>Category</span><span style="text-align:right">Date</span><span style="text-align:right">Amount</span></div>';
+    let cm = '';
+    shown.slice(0, accShow).forEach(t => {
+      const m = t[0].slice(0, 7);
+      if (m !== cm) { cm = m; const ms = shown.filter(x => x[0].slice(0, 7) === m).reduce((s, x) => s + x[3], 0); h += '<div class="bx-mh"><span>' + FULL[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4) + '</span><b>' + signed(ms) + '</b></div>'; }
+      const g = grpOf(t), cat = (D.cats[t[2]] || ['Uncategorized'])[0];
+      h += '<div class="bx-tx txd"><span class="bx-em">' + esc((t[1] || '?').trim().charAt(0).toUpperCase()) + '</span><span class="t"><b>' + esc(t[1]) + '</b><small>' + esc(cat) + '</small></span><span class="cc"><span class="tx-cat ' + GRP_CLASS(g) + '">' + esc(g) + '</span></span><span class="tx-dt">' + dshort(t[0]) + '</span><span class="r"><b class="' + (t[3] > 0 ? 'pos' : '') + '">' + signed(t[3]) + '</b></span></div>';
+    });
+    if (shown.length > accShow) h += '<button class="more-btn" data-more>Show ' + Math.min(50, shown.length - accShow) + ' more</button>';
+  }
+  h += '</section>';
+  $('#v-accounts').innerHTML = h;
+  lineChart($('#acc-c'), ser, a.name + ' balance over time');
+}
+$('#v-accounts').addEventListener('click', e => {
+  const r = e.target.closest('[data-ar]'); if (r) { accRange = r.dataset.ar; store.set('accRange', accRange); renderAccounts(); return; }
+  const a = e.target.closest('[data-acc]'); if (a) { accSel = a.dataset.acc; accFilter = 'All'; accShow = 50; renderAccounts(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-back]')) { accSel = null; renderAccounts(); return; }
+  const f = e.target.closest('[data-f]'); if (f) { accFilter = f.dataset.f; accShow = 50; renderAccounts(); return; }
+  if (e.target.closest('[data-more]')) { accShow += 50; renderAccounts(); }
+});
+
+let rz; let lastW = window.innerWidth; window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(render, 150); });
+drawRange();
+go((location.hash || '').slice(1) || 'insights');
+}
+</script>
+</body>
+</html>

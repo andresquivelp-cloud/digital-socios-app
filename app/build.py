@@ -200,7 +200,13 @@ D['daily'] = daily
 
 
 # ---------- stitch the page ----------
-tpl = open(P('src', 'template.html'), encoding='utf-8').read()
+# The page uses the Glide design system (src/glide). The older dark page is src/template.html.
+if os.environ.get('DS_THEME') == 'dark':
+    tpl = open(P('src', 'template.html'), encoding='utf-8').read()
+else:
+    tpl = (open(P('src', 'glide', 'template.html'), encoding='utf-8').read()
+           .replace('__EXPOSURE__', open(P('src', 'glide', 'exposure.css'), encoding='utf-8').read())
+           .replace('__GLIDECSS__', open(P('src', 'glide', 'glide.css'), encoding='utf-8').read()))
 out = (tpl.replace('__DATA__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
           .replace('__GEIST__', open(P('src', 'geist.b64')).read().strip())
           .replace('__AVATAR__', open(P('src', 'avatar.b64')).read().strip())
